@@ -1,371 +1,268 @@
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#f8edf2">
-
+<meta name="theme-color" content="#f8eef1">
 <title>Nubiza ✦ Nail Studio</title>
-
 <style>
-
+:root {
+  --pink:#efd9e1;
+  --pink-dark:#bd8499;
+  --cream:#faf6f0;
+  --ink:#51434a;
+  --muted:#927f87;
+  --white:#fffdfc;
+  --line:#eee3e6;
+  --shadow:0 5px 22px #76515b12;
+}
 *{box-sizing:border-box}
-
-body{margin:0;background:#faf7f5;color:#51434b;font-family:Arial,sans-serif}
-
-header{background:#f3e3eb;padding:25px 20px 22px;border-radius:0 0 25px 25px}
-
-.brand{font-family:Georgia,serif;font-size:29px;color:#875d76}
-
-header p{font-size:12px;color:#98798b;margin:5px 0}
-
-main{padding:20px;max-width:600px;margin:auto}
-
-h2{font-family:Georgia,serif;font-weight:normal;color:#875d76}
-
-h3{font-size:15px;font-weight:600}
-
-.card{background:white;border:1px solid #f0e6eb;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #76556a0b}
-
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-.stat{background:#fff;border-radius:15px;padding:15px}
-
-.stat small{color:#9b8290;font-size:11px}
-
-.stat strong{display:block;font-size:20px;margin-top:8px;color:#875d76}
-
-nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 13px}
-
-nav button{white-space:nowrap;border:0;background:#f1e6ec;color:#805c73;padding:11px 14px;border-radius:20px}
-
-nav button.active{background:#986d87;color:white}
-
-label{display:block;font-size:12px;margin:13px 0 6px;color:#806b78}
-
-input{width:100%;padding:13px;border:1px solid #eadde4;border-radius:11px;background:#fff;color:#51434b;font-size:15px}
-
-.action{width:100%;border:0;background:#986d87;color:white;padding:14px;border-radius:13px;margin-top:15px;font-size:14px}
-
-.secondary{background:#f1e6ec;color:#805c73}
-
-.result{background:#f8edf2;padding:14px;border-radius:13px;margin-top:15px}
-
-.line{display:flex;justify-content:space-between;gap:10px;margin:10px 0;font-size:13px}
-
-.money{font-family:Georgia,serif;font-size:25px;color:#875d76}
-
-.muted{color:#a08b96;font-size:12px}
-
-.page{display:none}.page.show{display:block}
-
-.item{border-bottom:1px solid #f0e6eb;padding:12px 0;font-size:13px}
-
-.item:last-child{border:0}
-
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.app{min-height:100vh}
+header{
+  background:var(--white);padding:18px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:45px;height:45px;border-radius:50%;
+  background:var(--pink);display:grid;place-items:center;
+  font-size:23px;color:#96677a;
+}
+.brand h1{font-family:Georgia,serif;font-size:25px;margin:0}
+.brand small{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.date{font-size:12px;color:var(--muted)}
+.layout{display:flex;min-height:calc(100vh - 80px)}
+nav{
+  width:225px;padding:24px 15px;background:#fffaf9;
+  border-right:1px solid var(--line);flex-shrink:0;
+}
+.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);padding:8px 12px}
+.nav-btn{
+  border:0;background:transparent;width:100%;text-align:left;
+  padding:13px 14px;border-radius:12px;color:var(--ink);
+  margin:3px 0;font-size:14px;display:flex;gap:12px;align-items:center;
+}
+.nav-btn:hover,.nav-btn.active{background:var(--pink);color:#76505f}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+main{padding:30px 4%;width:100%;max-width:1200px;margin:auto}
+.welcome{
+  background:linear-gradient(120deg,#f1dce4,#f9eee9);
+  border-radius:22px;padding:30px;display:flex;
+  justify-content:space-between;align-items:center;gap:20px;
+  box-shadow:var(--shadow);min-height:190px;
+}
+.welcome h2{font-family:Georgia,serif;font-size:29px;margin:7px 0}
+.welcome p{color:#795f6a;line-height:1.6;font-size:14px}
+.character{
+  width:125px;height:125px;border-radius:50%;
+  background:#fff9f7aa;display:grid;place-items:center;
+  font-size:48px;border:1px solid #ffffffaa;flex-shrink:0;
+}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--pink-dark)}
+.section-title{font-family:Georgia,serif;font-size:22px;margin:28px 0 15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.stat,.panel,.module{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:17px;padding:19px;box-shadow:var(--shadow);
+}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-family:Georgia,serif;font-size:25px;margin-top:10px}
+.stat-icon{font-size:19px;margin-bottom:10px}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.module{border:1px solid var(--line);text-align:left;color:var(--ink);transition:.2s}
+.module:hover{transform:translateY(-2px);border-color:var(--pink-dark)}
+.module .symbol{font-size:25px;margin-bottom:12px}
+.module strong{display:block;margin-bottom:6px}
+.module small{color:var(--muted);line-height:1.5}
+.page-title{font-family:Georgia,serif;font-size:29px;margin:0 0 8px}
+.page-desc{color:var(--muted);font-size:14px;margin-bottom:24px}
+.panel{max-width:760px;line-height:1.7}
+.panel h3{font-family:Georgia,serif;font-size:20px}
+.tag{display:inline-block;background:#f7e9ee;color:#936779;padding:6px 10px;border-radius:20px;font-size:11px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:35px 10px}
+.mobile-nav{display:none}
+@media(max-width:800px){
+ .layout{display:block;padding-bottom:72px}
+ nav{display:none}
+ main{padding:20px 16px}
+ header{padding:13px 17px}
+ .date{display:none}
+ .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+ .modules{grid-template-columns:repeat(2,1fr);gap:10px}
+ .welcome{padding:22px;min-height:160px}
+ .welcome h2{font-size:24px}
+ .character{width:85px;height:85px;font-size:36px}
+ .mobile-nav{
+  display:flex;position:fixed;bottom:0;left:0;right:0;
+  background:#fffdfc;border-top:1px solid var(--line);
+  justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+  z-index:5;
+ }
+ .mobile-nav button{
+  border:0;background:transparent;color:var(--muted);
+  font-size:10px;display:flex;flex-direction:column;
+  align-items:center;gap:3px;padding:5px;
+ }
+ .mobile-nav button span{font-size:19px}
+}
+@media(max-width:390px){
+ .character{width:68px;height:68px;font-size:29px}
+ .welcome h2{font-size:21px}
+ .modules{grid-template-columns:1fr 1fr}
+}
 </style>
-
 </head>
-
 <body>
-
+<div class="app">
 <header>
-
- <div class="brand">Nubiza ✦</div>
-
- <p>NAIL STUDIO · TU ESPACIO, TU NEGOCIO</p>
-
- <p id="today"></p>
-
+  <div class="brand">
+    <div class="brand-mark">✦</div>
+    <div>
+      <h1>Nubiza</h1>
+      <small>NAIL STUDIO</small>
+    </div>
+  </div>
+  <div class="date" id="today"></div>
 </header>
 
-<main>
-
-<nav>
-
- <button class="active" onclick="show('home',this)">Inicio</button>
-
- <button onclick="show('calc',this)">Calculadora</button>
-
- <button onclick="show('money',this)">Finanzas</button>
-
- <button onclick="show('history',this)">Servicios</button>
-
+<div class="layout">
+<nav id="sidebar">
+  <div class="nav-label">MENÚ PRINCIPAL</div>
+  <button class="nav-btn active" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</button>
+  <button class="nav-btn" data-page="calculadora"><span class="nav-icon">✧</span>Calculadora</button>
+  <button class="nav-btn" data-page="agenda"><span class="nav-icon">▦</span>Agenda</button>
+  <button class="nav-btn" data-page="clientas"><span class="nav-icon">♡</span>Clientas</button>
+  <button class="nav-btn" data-page="finanzas"><span class="nav-icon">＄</span>Finanzas</button>
+  <button class="nav-btn" data-page="inventario"><span class="nav-icon">▤</span>Inventario</button>
+  <button class="nav-btn" data-page="reportes"><span class="nav-icon">▥</span>Reportes</button>
 </nav>
 
-<section id="home" class="page show">
+<main id="content">
+  <section class="welcome">
+    <div>
+      <div class="eyebrow">TU ESPACIO, TU NEGOCIO</div>
+      <h2>Bienvenida a Nubiza ✦</h2>
+      <p>Un espacio para organizar tu trabajo,<br>cuidar tus materiales y hacer crecer tu negocio.</p>
+      <span class="tag">Nail Studio</span>
+    </div>
+    <div class="character" title="Espacio reservado para los personajes de tu logo">♡</div>
+  </section>
 
- <h2>Bienvenida ♡</h2>
+  <div class="stats">
+    <div class="stat"><div class="stat-icon">♡</div><small>Ingresos del mes</small><strong>$0.00</strong></div>
+    <div class="stat"><div class="stat-icon">✧</div><small>Servicios realizados</small><strong>0</strong></div>
+    <div class="stat"><div class="stat-icon">▦</div><small>Citas próximas</small><strong>0</strong></div>
+    <div class="stat"><div class="stat-icon">₊˚</div><small>Ganancia disponible</small><strong>$0.00</strong></div>
+  </div>
 
- <p class="muted">Tu pequeño estudio, grandes proyectos.</p>
-
- <div class="grid">
-
-  <div class="stat"><small>Ingresos registrados</small><strong id="total">$0</strong></div>
-
-  <div class="stat"><small>Servicios realizados</small><strong id="count">0</strong></div>
-
-  <div class="stat"><small>Materiales utilizados</small><strong id="materials">$0</strong></div>
-
-  <div class="stat"><small>Ganancia distribuible</small><strong id="profit">$0</strong></div>
-
- </div>
-
- <div class="card">
-
-  <h3>Tu distribución actual</h3>
-
-  <div class="line"><span>Tu sueldo</span><b>40%</b></div>
-
-  <div class="line"><span>Reposición de materiales</span><b>30%</b></div>
-
-  <div class="line"><span>Ahorro</span><b>20%</b></div>
-
-  <div class="line"><span>Crecimiento del estudio</span><b>10%</b></div>
-
- </div>
-
- <button class="action" onclick="show('calc',document.querySelectorAll('nav button')[1])">＋ Registrar un servicio</button>
-
-</section>
-
-<section id="calc" class="page">
-
- <h2>Calculadora de servicios</h2>
-
- <p class="muted">Calcula el resultado de cada trabajo.</p>
-
- <div class="card">
-
-  <label>Nombre del servicio</label>
-
-  <input id="service" placeholder="Ej. Acrílicas francesas">
-
-  <label>Precio cobrado ($)</label>
-
-  <input id="price" type="number" min="0" placeholder="0">
-
-  <label>Costo de materiales utilizados ($)</label>
-
-  <input id="cost" type="number" min="0" placeholder="0">
-
-  <label>Tiempo trabajado (horas)</label>
-
-  <input id="hours" type="number" min="0" step=".5" placeholder="Ej. 3.5">
-
-  <button class="action" onclick="calculate()">Calcular distribución</button>
-
-  <div id="calculation"></div>
-
-  <button class="action" id="save" style="display:none" onclick="saveService()">Guardar servicio</button>
-
- </div>
-
-</section>
-
-<section id="money" class="page">
-
- <h2>Finanzas ♡</h2>
-
- <div class="card">
-
-  <h3>Distribución acumulada</h3>
-
-  <div class="line"><span>Tu sueldo (40%)</span><b id="salary">$0</b></div>
-
-  <div class="line"><span>Reposición (30%)</span><b id="reinvest">$0</b></div>
-
-  <div class="line"><span>Ahorro (20%)</span><b id="saving">$0</b></div>
-
-  <div class="line"><span>Crecimiento (10%)</span><b id="growth">$0</b></div>
-
- </div>
-
- <p class="muted">Los porcentajes se calculan después de descontar los materiales registrados.</p>
-
-</section>
-
-<section id="history" class="page">
-
- <h2>Mis servicios</h2>
-
- <div class="card" id="records"><p class="muted">Todavía no tienes servicios registrados.</p></div>
-
-</section>
-
+  <h2 class="section-title">Tu espacio de trabajo</h2>
+  <div class="modules">
+    <button class="module" data-page="calculadora"><div class="symbol">✧</div><strong>Calculadora</strong><small>Cotiza servicios y calcula tus ganancias.</small></button>
+    <button class="module" data-page="agenda"><div class="symbol">▦</div><strong>Agenda</strong><small>Organiza tus próximas citas.</small></button>
+    <button class="module" data-page="clientas"><div class="symbol">♡</div><strong>Clientas</strong><small>Consulta sus datos e historial.</small></button>
+    <button class="module" data-page="finanzas"><div class="symbol">＄</div><strong>Finanzas</strong><small>Controla ingresos, gastos y apartados.</small></button>
+    <button class="module" data-page="inventario"><div class="symbol">▤</div><strong>Inventario</strong><small>Materiales, compras y existencias.</small></button>
+    <button class="module" data-page="reportes"><div class="symbol">▥</div><strong>Reportes</strong><small>Observa cómo evoluciona tu negocio.</small></button>
+  </div>
+  <footer>Nubiza ✦ Nail Studio · Hecho con cariño</footer>
 </main>
+</div>
+
+<div class="mobile-nav">
+  <button data-page="inicio"><span>⌂</span>Inicio</button>
+  <button data-page="calculadora"><span>✧</span>Calcular</button>
+  <button data-page="agenda"><span>▦</span>Agenda</button>
+  <button data-page="clientas"><span>♡</span>Clientas</button>
+  <button data-page="finanzas"><span>＄</span>Finanzas</button>
+</div>
+</div>
 
 <script>
-
-const $=id=>document.getElementById(id);
-
-const fmt=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
-
-let records=JSON.parse(localStorage.getItem('nubizaServicios')||'[]');
-
-let pending=null;
-
-$('today').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
-
-function show(id,btn){
-
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-
- $(id).classList.add('show');
-
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-
- btn.classList.add('active');
-
-}
-
-function calculate(){
-
- const name=$('service').value.trim();
-
- const price=Number($('price').value);
-
- const cost=Number($('cost').value);
-
- const hours=Number($('hours').value);
-
- if(!name||price<=0||cost<0||cost>price||hours<0){
-
-  alert('Revisa el nombre, precio, materiales y tiempo. El costo de materiales no puede superar el cobro.');
-
-  return;
-
+const pages = {
+ inicio: {
+  title:"Inicio",
+  desc:"Tu espacio de trabajo.",
+  html:null
+ },
+ calculadora:{
+  title:"Calculadora y cotizaciones",
+  desc:"Prepara cotizaciones y calcula precios justos.",
+  html:"<div class='panel'><h3>Tu calculadora de servicios</h3><p>Aquí construiremos la selección de acrílicas, gelish, largos, formas, colores, diseños y decoraciones.</p><span class='tag'>Próxima etapa</span></div>"
+ },
+ agenda:{
+  title:"Agenda",
+  desc:"Organiza las citas de Nubiza.",
+  html:"<div class='panel'><h3>Tu agenda</h3><p>En esta sección podrás organizar horarios, citas y servicios pendientes.</p><span class='tag'>Próxima etapa</span></div>"
+ },
+ clientas:{
+  title:"Clientas",
+  desc:"Un espacio para conocer el historial de cada clienta.",
+  html:"<div class='panel'><h3>Registro de clientas</h3><p>Guardaremos sus datos, preferencias y servicios anteriores.</p><span class='tag'>Próxima etapa</span></div>"
+ },
+ finanzas:{
+  title:"Finanzas",
+  desc:"Cuida el dinero que entra y sale de tu negocio.",
+  html:"<div class='panel'><h3>Control financiero</h3><p>Calcularemos costos, gastos, sueldo, reposición, ahorro y crecimiento.</p><span class='tag'>Próxima etapa</span></div>"
+ },
+ inventario:{
+  title:"Inventario",
+  desc:"Controla tus materiales sin complicarte.",
+  html:"<div class='panel'><h3>Materiales y existencias</h3><p>Registraremos compras, cantidades disponibles y costo promedio automático.</p><span class='tag'>Próxima etapa</span></div>"
+ },
+ reportes:{
+  title:"Reportes",
+  desc:"Conoce cómo va creciendo Nubiza.",
+  html:"<div class='panel'><h3>Resumen de tu negocio</h3><p>Mostraremos ingresos, servicios, gastos y rentabilidad.</p><span class='tag'>Próxima etapa</span></div>"
  }
+};
 
- const profit=price-cost;
-
- pending={name,price,cost,hours,profit,date:new Date().toLocaleDateString('es-MX')};
-
- $('calculation').innerHTML=`
-
- <div class="result">
-
- <div class="muted">Ganancia después de materiales</div>
-
- <div class="money">${fmt(profit)}</div>
-
- <div class="line"><span>Materiales</span><b>${fmt(cost)}</b></div>
-
- <div class="line"><span>Tu sueldo · 40%</span><b>${fmt(profit*.4)}</b></div>
-
- <div class="line"><span>Reposición · 30%</span><b>${fmt(profit*.3)}</b></div>
-
- <div class="line"><span>Ahorro · 20%</span><b>${fmt(profit*.2)}</b></div>
-
- <div class="line"><span>Crecimiento · 10%</span><b>${fmt(profit*.1)}</b></div>
-
- <div class="line"><span>Ingreso por hora (referencia)</span><b>${hours?fmt(profit/hours):'Sin tiempo'}</b></div>
-
- </div>`;
-
- $('save').style.display='block';
-
-}
-
-function saveService(){
-
- if(!pending)return;
-
- records.unshift(pending);
-
- localStorage.setItem('nubizaServicios',JSON.stringify(records));
-
- pending=null;
-
- $('service').value='';
-
- $('price').value='';
-
- $('cost').value='';
-
- $('hours').value='';
-
- $('calculation').innerHTML='';
-
- $('save').style.display='none';
-
- update();
-
- alert('¡Servicio guardado en Nubiza! ♡');
-
- show('history',document.querySelectorAll('nav button')[3]);
-
-}
-
-function update(){
-
- const total=records.reduce((a,r)=>a+r.price,0);
-
- const costs=records.reduce((a,r)=>a+r.cost,0);
-
- const profit=total-costs;
-
- $('total').textContent=fmt(total);
-
- $('count').textContent=records.length;
-
- $('materials').textContent=fmt(costs);
-
- $('profit').textContent=fmt(profit);
-
- $('salary').textContent=fmt(profit*.4);
-
- $('reinvest').textContent=fmt(profit*.3);
-
- $('saving').textContent=fmt(profit*.2);
-
- $('growth').textContent=fmt(profit*.1);
-
- $('records').innerHTML=records.length?records.map((r,i)=>`
-
- <div class="item">
-
- <b>${escapeText(r.name)}</b>
-
- <div class="muted">${r.date} · ${r.hours} horas</div>
-
- <div class="line"><span>Cobro: ${fmt(r.price)}</span><b>${fmt(r.profit)} de ganancia</b></div>
-
- <button class="action secondary" onclick="deleteService(${i})">Eliminar registro</button>
-
- </div>`).join(''):'<p class="muted">Todavía no tienes servicios registrados.</p>';
-
-}
-
-function escapeText(s){
-
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-}
-
-function deleteService(i){
-
- if(confirm('¿Eliminar este servicio?')){
-
- records.splice(i,1);
-
- localStorage.setItem('nubizaServicios',JSON.stringify(records));
-
- update();
-
+function showPage(name){
+ const page=pages[name];
+ if(!page)return;
+ document.querySelectorAll("[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===name);
+ });
+ const content=document.getElementById("content");
+ if(name==="inicio"){
+  content.innerHTML=`
+  <section class="welcome">
+   <div><div class="eyebrow">TU ESPACIO, TU NEGOCIO</div>
+   <h2>Bienvenida a Nubiza ✦</h2>
+   <p>Un espacio para organizar tu trabajo,<br>cuidar tus materiales y hacer crecer tu negocio.</p>
+   <span class="tag">Nail Studio</span></div>
+   <div class="character">♡</div>
+  </section>
+  <div class="stats">
+   <div class="stat"><div class="stat-icon">♡</div><small>Ingresos del mes</small><strong>$0.00</strong></div>
+   <div class="stat"><div class="stat-icon">✧</div><small>Servicios realizados</small><strong>0</strong></div>
+   <div class="stat"><div class="stat-icon">▦</div><small>Citas próximas</small><strong>0</strong></div>
+   <div class="stat"><div class="stat-icon">₊˚</div><small>Ganancia disponible</small><strong>$0.00</strong></div>
+  </div>
+  <h2 class="section-title">Tu espacio de trabajo</h2>
+  <div class="modules">
+   <button class="module" data-page="calculadora"><div class="symbol">✧</div><strong>Calculadora</strong><small>Cotiza servicios y calcula tus ganancias.</small></button>
+   <button class="module" data-page="agenda"><div class="symbol">▦</div><strong>Agenda</strong><small>Organiza tus próximas citas.</small></button>
+   <button class="module" data-page="clientas"><div class="symbol">♡</div><strong>Clientas</strong><small>Consulta sus datos e historial.</small></button>
+   <button class="module" data-page="finanzas"><div class="symbol">＄</div><strong>Finanzas</strong><small>Controla ingresos, gastos y apartados.</small></button>
+   <button class="module" data-page="inventario"><div class="symbol">▤</div><strong>Inventario</strong><small>Materiales, compras y existencias.</small></button>
+   <button class="module" data-page="reportes"><div class="symbol">▥</div><strong>Reportes</strong><small>Observa cómo evoluciona tu negocio.</small></button>
+  </div><footer>Nubiza ✦ Nail Studio · Hecho con cariño</footer>`;
+ }else{
+  content.innerHTML=<h1 class="page-title">${page.title}</h1><p class="page-desc">${page.desc}</p>${page.html}<footer>Nubiza ✦ Nail Studio</footer>;
  }
-
 }
-
-update();
-
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-page]");
+ if(button)showPage(button.dataset.page);
+});
+document.getElementById("today").textContent =
+ new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 </script>
-
 </body>
-
 </html>
